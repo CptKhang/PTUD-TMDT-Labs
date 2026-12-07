@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Labs Portfolio | Phạm Đức Tài</title>
+  <meta name="description" content="Portfolio tổng hợp bài tập thực hành JavaScript môn Phát triển ứng dụng Thương mại điện tử - Phạm Đức Tài (33241026156).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>PTUD-TMĐT Labs</span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        Menu
+      </button>
+
+      <nav aria-label="Điều hướng chính">
+        <ul id="nav-menu" class="nav-links">
+          <li><a href="#thong-tin">Thông tin</a></li>
+          <li><a href="#gioi-thieu">Giới thiệu</a></li>
+          <li><a href="#danh-sach-lab">Bài Lab</a></li>
+          <li><a href="#kien-thuc">Kiến thức</a></li>
+          <li><a href="#tu-danh-gia">Tự đánh giá</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Phần 1: Thông tin cá nhân -->
+    <section id="thong-tin" class="section-card profile-card" aria-labelledby="profile-heading">
+      <div class="profile-grid">
+        <div id="avatar-wrapper" class="avatar-wrapper">
+          <img
+            id="student-avatar"
+            class="avatar-img"
+            src="./assets/avatar.png"
+            alt="Ảnh đại diện của sinh viên Phạm Đức Tài"
+          >
+          <div class="avatar-fallback" aria-hidden="true">ĐT</div>
+        </div>
+
+        <div>
+          <span class="course-badge">Phát triển ứng dụng Thương mại điện tử</span>
+          <h1 id="profile-heading" class="student-name">Phạm Đức Tài</h1>
+          <p class="profile-subtitle">
+            Hồ sơ thực hành JavaScript &amp; jQuery cho ứng dụng web tương tác và thương mại điện tử.
+          </p>
+
+          <div class="meta-list">
+            <div class="meta-pill">
+              <span>MSSV:</span>
+              <strong>33241026156</strong>
+            </div>
+            <div class="meta-pill">
+              <span>Lớp học phần:</span>
+              <strong>VB2K27.4</strong>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <!-- Đường dẫn GitHub cá nhân và Repository -->
+            <a
+              id="github-profile-link"
+              class="btn btn-primary"
+              href="https://github.com/cptkhang"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub cá nhân</span>
+              <span id="github-username-label">@cptkhang</span>
+            </a>
+            <a
+              id="github-repo-link"
+              class="btn btn-outline"
+              href="https://github.com/CptKhang/PTUD-TMDT-Labs.git"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Repository
+            </a>
+            <a class="btn btn-outline" href="#danh-sach-lab">Xem danh sách bài Lab</a>
+          </div>
+          <p class="github-hint">
+            GitHub Pages:
+            <a
+              id="github-pages-link"
+              href="https://cptkhang.github.io/PTUD-TMDT-Labs/JavaScript-Labs/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: var(--accent-primary); font-weight: 600; text-decoration: underline;"
+            >https://cptkhang.github.io/PTUD-TMDT-Labs/JavaScript-Labs/</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 2: Giới thiệu về bài thực hành -->
+    <section id="gioi-thieu" class="section-card" aria-labelledby="intro-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Tổng quan</span>
+          <h2 id="intro-heading" class="section-title">Giới thiệu về chuỗi bài thực hành</h2>
+        </div>
+      </div>
+      <p class="intro-text">
+        Chuỗi bài thực hành từ Lab 08 đến Lab 10 được xây dựng nhằm giúp tôi từng bước làm chủ tư duy lập trình phía trình duyệt (client-side) và vận dụng hiệu quả vào các tình huống web thực tế. Nếu HTML dựng nên bộ khung nội dung và CSS định hình diện mạo thẩm mỹ, thì JavaScript chính là “linh hồn” mang lại sức sống cho website hiện đại. Nhờ JavaScript, trang web có thể phản hồi ngay lập tức theo từng cú nhấp chuột, kiểm tra tính hợp lệ của dữ liệu người dùng nhập vào, tạo hiệu ứng chuyển động mượt mà và cập nhật thông tin linh hoạt mà không cần tải lại toàn bộ trang.
+      </p>
+    </section>
+
+    <!-- Phần 3: Danh sách và liên kết đến các bài Lab -->
+    <section id="danh-sach-lab" class="section-card" aria-labelledby="labs-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Thực hành</span>
+          <h2 id="labs-heading" class="section-title">Danh sách bài tập Lab</h2>
+        </div>
+      </div>
+
+      <div class="labs-grid">
+        <article class="lab-card">
+          <div>
+            <span class="lab-badge lab-badge--blue">Lab 08</span>
+            <h3 class="lab-card-title">Lab 08 – Language Foundations: Hành trình Anh Hùng JS</h3>
+            <p class="lab-card-desc">
+              Xây dựng tư duy thuật toán qua trò chơi nhập vai với biến, câu lệnh điều kiện, vòng lặp, hàm và cấu trúc dữ liệu mảng, đối tượng.
+            </p>
+          </div>
+          <a class="lab-card-link" href="./Lab08/index.html">
+            <span>Mở Lab 08</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="lab-card">
+          <div>
+            <span class="lab-badge lab-badge--teal">Lab 09</span>
+            <h3 class="lab-card-title">Lab 09 – DOM, Events &amp; Form Validation</h3>
+            <p class="lab-card-desc">
+              Truy xuất và cập nhật phần tử trên cây DOM, lắng nghe tương tác người dùng và kiểm tra dữ liệu biểu mẫu theo thời gian thực.
+            </p>
+          </div>
+          <a class="lab-card-link" href="./Lab09/index.html">
+            <span>Mở Lab 09</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+
+        <article class="lab-card">
+          <div>
+            <span class="lab-badge lab-badge--amber">Lab 10</span>
+            <h3 class="lab-card-title">Lab 10 – jQuery &amp; Ứng dụng tương tác TMĐT</h3>
+            <p class="lab-card-desc">
+              Ứng dụng jQuery để chọn phần tử nhanh, xử lý sự kiện, tạo hiệu ứng chuyển động và lấy dữ liệu qua yêu cầu GET.
+            </p>
+          </div>
+          <a class="lab-card-link" href="./Lab10/index.html">
+            <span>Mở Lab 10</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Phần 4: Kiến thức và kỹ năng đã học được -->
+    <section id="kien-thuc" class="section-card" aria-labelledby="skills-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Tổng hợp kỹ năng</span>
+          <h2 id="skills-heading" class="section-title">Kiến thức và kỹ năng đã học được</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-item">
+          <span class="skill-number">01</span>
+          <h3 class="skill-title">Nền tảng ngôn ngữ JavaScript</h3>
+          <p class="skill-desc">
+            Tôi nắm vững cách khai báo biến, sử dụng toán tử logic và kiểm soát luồng chạy bằng cấu trúc rẽ nhánh cùng vòng lặp. Bên cạnh đó, việc đóng gói thao tác thành các hàm tái sử dụng và tổ chức thông tin bằng đối tượng (Object) hay mảng (Array) giúp tôi biểu diễn dữ liệu có hệ thống hơn.
+          </p>
+        </article>
+
+        <article class="skill-item">
+          <span class="skill-number">02</span>
+          <h3 class="skill-title">Thao tác DOM, Sự kiện &amp; Kiểm tra Form</h3>
+          <p class="skill-desc">
+            Thông qua việc làm việc trực tiếp với cây tài liệu DOM, tôi biết cách chọn đúng phần tử giao diện, thay đổi nội dung hoặc lớp CSS một cách linh hoạt. Tôi cũng thực hành lắng nghe các sự kiện nhấn nút, nhập liệu để kiểm tra tính hợp lệ của biểu mẫu trước khi gửi đi.
+          </p>
+        </article>
+
+        <article class="skill-item">
+          <span class="skill-number">03</span>
+          <h3 class="skill-title">Thư viện jQuery &amp; Tương tác nâng cao</h3>
+          <p class="skill-desc">
+            Với jQuery, việc viết mã trở nên ngắn gọn nhờ bộ chọn (Selectors) trực quan và cơ chế gắn sự kiện (Events) nhất quán. Tôi cũng biết cách kết hợp hiệu ứng chuyển động (Animation) để tăng trải nghiệm thị giác và gửi yêu cầu GET nhằm nạp dữ liệu động từ phía máy chủ.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Phần 5: Tự đánh giá sau khi hoàn thành (120–140 từ) -->
+    <section id="tu-danh-gia" class="section-card" aria-labelledby="reflection-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Chiêm nghiệm</span>
+          <h2 id="reflection-heading" class="section-title">Tự đánh giá sau khi hoàn thành</h2>
+        </div>
+      </div>
+
+      <div class="reflection-box">
+        <p class="reflection-text">
+          Hoàn thành chuỗi bài thực hành giúp tôi tâm đắc nhất ở kỹ thuật thao tác DOM kết hợp bắt sự kiện để giao diện phản hồi tức thì. Ban đầu, tôi khá lúng túng khi xử lý luồng logic phức tạp, kiểm tra điều kiện lồng nhau và chặn gửi dữ liệu sai ở biểu mẫu. Nhờ tách nhỏ chức năng thành các hàm rõ ràng, mã nguồn trở nên gọn gàng và dễ kiểm soát hơn. Sắp tới, tôi cần rèn luyện thêm kỹ năng gọi API bất đồng bộ và tối ưu hiệu năng sự kiện. Đây chính là nền tảng trực tiếp cho website Thương mại điện tử như kiểm tra form đăng ký, cập nhật số lượng lẫn tổng tiền giỏ hàng động, và tạo hiệu ứng tương tác sản phẩm.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="current-year">2026</span> Phạm Đức Tài &middot; MSSV: 33241026156 &middot; Lớp VB2K27.4</span>
+      <span>Môn học: Phát triển ứng dụng Thương mại điện tử</span>
+    </div>
+  </footer>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
