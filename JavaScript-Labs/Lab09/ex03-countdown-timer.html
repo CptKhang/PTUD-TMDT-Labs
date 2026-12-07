@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 09 - Ex03: Đồng hồ đếm ngược (Bài 10c) | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .timer-display {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(3rem, 8vw, 4.75rem);
+      font-weight: 800;
+      text-align: center;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #38bdf8;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-md);
+    }
+
+    .timer-display.is-finished {
+      color: #fca5a5;
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 09 · Ex03</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 09</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card lab-page-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--teal">Bài 10c</span>
+          <h1 class="section-title">Đồng hồ đếm ngược (<code>setTimeout</code> &amp; <code>clearTimeout</code>)</h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex04-love-question.html">Tiếp theo: Bài 10d &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Sử dụng <code>getElementById</code>, <code>parseInt</code>, <code>setTimeout</code> và <code>clearTimeout</code> để điều khiển bộ đếm ngược.
+      </p>
+
+      <div class="form-group" style="max-width: 240px; margin-top: 1.15rem;">
+        <label for="seconds-input" class="form-label">Số giây bắt đầu</label>
+        <input id="seconds-input" type="number" class="form-control" min="1" max="3600" value="10">
+      </div>
+
+      <div id="timer-display" class="timer-display" aria-live="polite">10</div>
+
+      <div class="action-row" style="justify-content: center;">
+        <button id="btn-start" type="button" class="btn btn-primary">Bắt đầu</button>
+        <button id="btn-stop" type="button" class="btn btn-danger" disabled>Dừng</button>
+        <button id="btn-reset" type="button" class="btn btn-outline">Đặt lại</button>
+      </div>
+
+      <div id="timer-message" class="alert-banner alert-banner--info" aria-live="polite">
+        Nhấn "Bắt đầu" để chạy đồng hồ đếm ngược.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const secondsInput = document.getElementById('seconds-input');
+    const timerDisplay = document.getElementById('timer-display');
+    const timerMessage = document.getElementById('timer-message');
+    const btnStart = document.getElementById('btn-start');
+    const btnStop = document.getElementById('btn-stop');
+    const btnReset = document.getElementById('btn-reset');
+
+    let remainingSeconds = parseInt(secondsInput.value, 10) || 10;
+    let timeoutId = null;
+    let isRunning = false;
+
+    function tickCountdown() {
+      if (remainingSeconds <= 0) {
+        isRunning = false;
+        timeoutId = null;
+        timerDisplay.textContent = '0';
+        timerDisplay.classList.add('is-finished');
+        timerMessage.className = 'alert-banner alert-banner--danger';
+        timerMessage.textContent = 'Đã hết giờ!';
+        btnStart.disabled = false;
+        btnStop.disabled = true;
+        return;
+      }
+
+      timerDisplay.textContent = String(remainingSeconds);
+      timeoutId = setTimeout(() => {
+        remainingSeconds -= 1;
+        tickCountdown();
+      }, 1000);
+    }
+
+    btnStart.addEventListener('click', () => {
+      if (isRunning) return;
+
+      if (remainingSeconds <= 0) {
+        const parsed = parseInt(secondsInput.value, 10);
+        remainingSeconds = Number.isNaN(parsed) || parsed <= 0 ? 10 : parsed;
+      } else if (timeoutId === null && timerDisplay.textContent === secondsInput.value) {
+        const parsed = parseInt(secondsInput.value, 10);
+        remainingSeconds = Number.isNaN(parsed) || parsed <= 0 ? 10 : parsed;
+      }
+
+      isRunning = true;
+      timerDisplay.classList.remove('is-finished');
+      timerMessage.className = 'alert-banner alert-banner--info';
+      timerMessage.textContent = 'Đồng hồ đang đếm ngược...';
+      btnStart.disabled = true;
+      btnStop.disabled = false;
+      tickCountdown();
+    });
+
+    btnStop.addEventListener('click', () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+      isRunning = false;
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+      timerMessage.className = 'alert-banner alert-banner--warning';
+      timerMessage.textContent = `Đã tạm dừng ở ${remainingSeconds} giây.`;
+    });
+
+    btnReset.addEventListener('click', () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+      isRunning = false;
+      const parsed = parseInt(secondsInput.value, 10);
+      remainingSeconds = Number.isNaN(parsed) || parsed <= 0 ? 10 : parsed;
+      secondsInput.value = String(remainingSeconds);
+      timerDisplay.textContent = String(remainingSeconds);
+      timerDisplay.classList.remove('is-finished');
+      btnStart.disabled = false;
+      btnStop.disabled = true;
+      timerMessage.className = 'alert-banner alert-banner--info';
+      timerMessage.textContent = `Đã đặt lại đồng hồ về ${remainingSeconds} giây.`;
+    });
+
+    secondsInput.addEventListener('change', () => {
+      if (isRunning) return;
+      const parsed = parseInt(secondsInput.value, 10);
+      remainingSeconds = Number.isNaN(parsed) || parsed <= 0 ? 10 : parsed;
+      secondsInput.value = String(remainingSeconds);
+      timerDisplay.textContent = String(remainingSeconds);
+      timerDisplay.classList.remove('is-finished');
+    });
+  </script>
+</body>
+</html>

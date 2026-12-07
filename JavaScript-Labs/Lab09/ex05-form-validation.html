@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 09 - Ex05: Sample Form - Form with Validations (Bài 10f) | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 09 · Ex05</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 09</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card lab-page-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--teal">Bài 10f</span>
+          <h1 class="section-title">Sample Form - Form with Validations</h1>
+        </div>
+      </div>
+
+      <p class="intro-text">
+        Kiểm tra dữ liệu đầu vào khi bấm <strong>Register</strong>: báo lỗi đỏ ngay dưới từng ô nếu chưa chọn Country, Email sai định dạng hoặc Password dưới 6 ký tự.
+      </p>
+
+      <form id="register-form" class="form-stack" style="margin-top: 1.35rem;" novalidate>
+        <div class="form-group">
+          <label for="country" class="form-label">Country</label>
+          <select id="country" name="country" class="form-control">
+            <option value="">-- Select a country --</option>
+            <option value="VN">Vietnam</option>
+            <option value="US">United States</option>
+            <option value="JP">Japan</option>
+            <option value="SG">Singapore</option>
+            <option value="KR">South Korea</option>
+          </select>
+          <span id="country-error" class="error-text" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="form-control"
+            placeholder="example@domain.com"
+          >
+          <span id="email-error" class="error-text" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="form-control"
+            placeholder="Tối thiểu 6 ký tự"
+          >
+          <span id="password-error" class="error-text" role="alert"></span>
+        </div>
+
+        <div class="action-row" style="margin-top: 0.35rem;">
+          <button type="submit" class="btn btn-primary">Register</button>
+          <button id="btn-reset-form" type="button" class="btn btn-outline">Reset</button>
+        </div>
+      </form>
+
+      <div id="form-result" class="alert-banner alert-banner--info" style="display: none;" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('register-form');
+    const countryEl = document.getElementById('country');
+    const emailEl = document.getElementById('email');
+    const passwordEl = document.getElementById('password');
+
+    const countryErr = document.getElementById('country-error');
+    const emailErr = document.getElementById('email-error');
+    const passwordErr = document.getElementById('password-error');
+    const formResult = document.getElementById('form-result');
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setFieldError(inputEl, errorEl, message) {
+      if (message) {
+        inputEl.classList.add('is-invalid');
+        errorEl.textContent = message;
+        return false;
+      }
+      inputEl.classList.remove('is-invalid');
+      errorEl.textContent = '';
+      return true;
+    }
+
+    function validateForm() {
+      const isCountryValid = setFieldError(
+        countryEl,
+        countryErr,
+        countryEl.value.trim() === '' ? 'Please select a country' : ''
+      );
+
+      const emailVal = emailEl.value.trim();
+      const isEmailValid = setFieldError(
+        emailEl,
+        emailErr,
+        !emailRegex.test(emailVal) ? 'Invalid email' : ''
+      );
+
+      const isPasswordValid = setFieldError(
+        passwordEl,
+        passwordErr,
+        passwordEl.value.length < 6 ? 'Please enter a six character password' : ''
+      );
+
+      return isCountryValid && isEmailValid && isPasswordValid;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const isValid = validateForm();
+
+      if (isValid) {
+        formResult.style.display = 'block';
+        formResult.className = 'alert-banner alert-banner--success';
+        formResult.textContent = `Đăng ký thành công! Country: ${countryEl.value} | Email: ${emailEl.value.trim()}`;
+      } else {
+        formResult.style.display = 'block';
+        formResult.className = 'alert-banner alert-banner--danger';
+        formResult.textContent = 'Vui lòng kiểm tra lại các trường báo lỗi phía trên.';
+      }
+    });
+
+    document.getElementById('btn-reset-form').addEventListener('click', () => {
+      form.reset();
+      setFieldError(countryEl, countryErr, '');
+      setFieldError(emailEl, emailErr, '');
+      setFieldError(passwordEl, passwordErr, '');
+      formResult.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

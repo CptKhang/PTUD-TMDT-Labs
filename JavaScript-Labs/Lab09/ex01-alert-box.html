@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 09 - Ex01: Alert Box (Bài 10a) | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 09 · Ex01</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 09</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card lab-page-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--teal">Bài 10a</span>
+          <h1 class="section-title">Cảnh báo truy tìm theo Họ và tên</h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex02-dropdown-menu.html">Tiếp theo: Bài 10b &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Nhập họ và tên vào ô bên dưới rồi nhấn nút <strong>Cảnh báo</strong> để kích hoạt hộp thoại <code>alert("Truy tìm " + tên)</code>.
+      </p>
+
+      <div class="form-stack" style="margin-top: 1.25rem;">
+        <div class="form-group">
+          <label for="fullname-input" class="form-label">Họ và tên</label>
+          <input
+            id="fullname-input"
+            type="text"
+            class="form-control"
+            placeholder="Nhập họ và tên (ví dụ: Phạm Đức Tài)"
+            value="Phạm Đức Tài"
+          >
+        </div>
+
+        <div class="action-row" style="margin-top: 0;">
+          <button id="btn-alert" type="button" class="btn btn-danger">Cảnh báo</button>
+        </div>
+      </div>
+
+      <div id="alert-preview" class="alert-banner alert-banner--info" aria-live="polite">
+        Sẵn sàng phát lệnh truy tìm.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const nameInput = document.getElementById('fullname-input');
+    const alertBtn = document.getElementById('btn-alert');
+    const previewEl = document.getElementById('alert-preview');
+
+    alertBtn.addEventListener('click', () => {
+      const fullName = nameInput.value.trim();
+      if (!fullName) {
+        previewEl.className = 'alert-banner alert-banner--warning';
+        previewEl.textContent = 'Vui lòng nhập họ và tên trước khi nhấn Cảnh báo.';
+        nameInput.focus();
+        return;
+      }
+
+      const message = 'Truy tìm ' + fullName;
+      previewEl.className = 'alert-banner alert-banner--danger';
+      previewEl.textContent = `Đã gọi alert("${message}")`;
+      alert(message);
+    });
+  </script>
+</body>
+</html>

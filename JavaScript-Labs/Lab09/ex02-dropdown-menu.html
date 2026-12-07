@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 09 - Ex02: Dropdown Menu (Bài 10b) | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .dropdown-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+    }
+
+    .dropdown-item {
+      position: relative;
+    }
+
+    .dropdown-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.05rem;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      background: #1e293b;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dropdown-trigger:hover,
+    .dropdown-trigger.is-active {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .dropdown-submenu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 220px;
+      margin: 0;
+      padding: 0.45rem;
+      list-style: none;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      box-shadow: var(--shadow-lg);
+      z-index: 20;
+    }
+
+    .dropdown-submenu a {
+      display: block;
+      padding: 0.55rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .dropdown-submenu a:hover {
+      background: var(--bg-accent-soft);
+      color: var(--accent-primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 09 · Ex02</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 09</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card" style="min-height: 400px;">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--teal">Bài 10b</span>
+          <h1 class="section-title">Dropdown Menu với <code>querySelectorAll</code> &amp; <code>style.display</code></h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex03-countdown-timer.html">Tiếp theo: Bài 10c &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Nhấp vào một danh mục bất kỳ để mở menu con. Khi mở menu con này, các menu con khác sẽ tự động đóng lại.
+      </p>
+
+      <nav class="dropdown-nav" aria-label="Menu danh mục sản phẩm">
+        <div class="dropdown-item">
+          <button type="button" class="dropdown-trigger" data-dropdown="menu-dien-tu">
+            <span>Thiết bị điện tử</span>
+            <span aria-hidden="true">&#9662;</span>
+          </button>
+          <ul id="menu-dien-tu" class="dropdown-submenu">
+            <li><a href="#dien-thoai" data-item="Điện thoại thông minh">Điện thoại thông minh</a></li>
+            <li><a href="#laptop" data-item="Laptop văn phòng">Laptop văn phòng</a></li>
+            <li><a href="#tai-nghe" data-item="Tai nghe Bluetooth">Tai nghe Bluetooth</a></li>
+          </ul>
+        </div>
+
+        <div class="dropdown-item">
+          <button type="button" class="dropdown-trigger" data-dropdown="menu-thoi-trang">
+            <span>Thời trang TMĐT</span>
+            <span aria-hidden="true">&#9662;</span>
+          </button>
+          <ul id="menu-thoi-trang" class="dropdown-submenu">
+            <li><a href="#ao-thun" data-item="Áo thun Cotton">Áo thun Cotton</a></li>
+            <li><a href="#giay-sneaker" data-item="Giày Sneaker năng động">Giày Sneaker năng động</a></li>
+            <li><a href="#balo" data-item="Balo Laptop chống sốc">Balo Laptop chống sốc</a></li>
+          </ul>
+        </div>
+
+        <div class="dropdown-item">
+          <button type="button" class="dropdown-trigger" data-dropdown="menu-tai-khoan">
+            <span>Hỗ trợ khách hàng</span>
+            <span aria-hidden="true">&#9662;</span>
+          </button>
+          <ul id="menu-tai-khoan" class="dropdown-submenu">
+            <li><a href="#tra-cuu" data-item="Tra cứu đơn hàng">Tra cứu đơn hàng</a></li>
+            <li><a href="#doi-tra" data-item="Chính sách đổi trả">Chính sách đổi trả</a></li>
+            <li><a href="#lien-he" data-item="Liên hệ tổng đài">Liên hệ tổng đài</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div id="dropdown-status" class="alert-banner alert-banner--info" style="margin-top: 1.5rem;" aria-live="polite">
+        Chưa chọn mục nào. Hãy bấm vào các nút menu phía trên.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const triggers = document.querySelectorAll('.dropdown-trigger');
+    const submenus = document.querySelectorAll('.dropdown-submenu');
+    const statusEl = document.getElementById('dropdown-status');
+
+    function closeAllSubmenus(exceptSubmenu = null) {
+      submenus.forEach((menu) => {
+        if (menu !== exceptSubmenu) {
+          menu.style.display = 'none';
+        }
+      });
+      triggers.forEach((btn) => {
+        const targetId = btn.getAttribute('data-dropdown');
+        const targetMenu = document.getElementById(targetId);
+        if (targetMenu !== exceptSubmenu) {
+          btn.classList.remove('is-active');
+        }
+      });
+    }
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const targetId = trigger.getAttribute('data-dropdown');
+        const targetSubmenu = document.getElementById(targetId);
+        const isCurrentlyOpen = targetSubmenu.style.display === 'block';
+
+        closeAllSubmenus(targetSubmenu);
+
+        if (isCurrentlyOpen) {
+          targetSubmenu.style.display = 'none';
+          trigger.classList.remove('is-active');
+          statusEl.textContent = `Đã đóng menu "${trigger.innerText.trim()}".`;
+        } else {
+          targetSubmenu.style.display = 'block';
+          trigger.classList.add('is-active');
+          statusEl.textContent = `Đang mở menu "${trigger.innerText.trim()}".`;
+        }
+      });
+    });
+
+    document.querySelectorAll('.dropdown-submenu a').forEach((itemLink) => {
+      itemLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        const itemName = itemLink.getAttribute('data-item');
+        statusEl.className = 'alert-banner alert-banner--success';
+        statusEl.textContent = `Bạn vừa chọn mục con: "${itemName}".`;
+        closeAllSubmenus();
+      });
+    });
+
+    document.addEventListener('click', () => {
+      closeAllSubmenus();
+    });
+  </script>
+</body>
+</html>
