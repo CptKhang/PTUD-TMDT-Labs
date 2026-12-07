@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 10 - Ex04: jQuery $.get() &amp; jqXHR | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 10 · Ex04</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 10</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--amber">Lab 10 · Bài 4</span>
+          <h1 class="section-title">Tải dữ liệu bằng <code>$.get()</code> &amp; đối tượng <code>jqXHR</code></h1>
+        </div>
+      </div>
+
+      <p class="intro-text">
+        Gửi HTTP GET Request tới API công khai <code>https://jsonplaceholder.typicode.com/posts?_limit=5</code> bằng <code>$.get()</code>, theo dõi vòng đời <code>jqXHR</code> (<code>.done()</code>, <code>.fail()</code>, <code>.always()</code>) và hiển thị trạng thái loading/error rõ ràng.
+      </p>
+
+      <div class="action-row">
+        <button id="btn-fetch-posts" type="button" class="btn btn-primary">Tải dữ liệu từ API ($.get)</button>
+        <button id="btn-test-error" type="button" class="btn btn-danger">Thử nghiệm trạng thái lỗi (404)</button>
+        <button id="btn-clear-data" type="button" class="btn btn-outline">Xóa kết quả</button>
+      </div>
+
+      <div id="ajax-status" class="alert-banner alert-banner--info" aria-live="polite">
+        Đang chuẩn bị gửi yêu cầu GET...
+      </div>
+
+      <div id="ajax-results" class="product-grid" style="margin-top: 1.25rem;"></div>
+
+      <div class="console-box">
+        <span class="console-title">&gt;_ Thông tin đối tượng jqXHR</span>
+        <div id="jqxhr-log">
+          <p class="console-line">Chưa có phản hồi từ máy chủ.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      const VALID_ENDPOINT = 'https://jsonplaceholder.typicode.com/posts?_limit=5';
+      const INVALID_ENDPOINT = 'https://jsonplaceholder.typicode.com/non-existent-endpoint-404';
+
+      function loadData(endpointUrl) {
+        const $status = $('#ajax-status');
+        const $results = $('#ajax-results');
+        const $xhrLog = $('#jqxhr-log');
+
+        $status
+          .attr('class', 'alert-banner alert-banner--info')
+          .text(`Đang tải dữ liệu từ ${endpointUrl} ...`);
+        $results.empty();
+        $xhrLog.html('<p class="console-line">Trạng thái jqXHR: Đang gửi yêu cầu GET (Pending)...</p>');
+
+        // Thực hiện GET Request và nhận về đối tượng jqXHR
+        const jqXHR = $.get(endpointUrl);
+
+        jqXHR
+          .done(function (data, textStatus, xhrObj) {
+            $status
+              .attr('class', 'alert-banner alert-banner--success')
+              .text(`Tải thành công ${data.length} bản ghi! (HTTP ${xhrObj.status} ${textStatus})`);
+
+            $.each(data, function (index, item) {
+              const $card = $(`
+                <article class="product-card">
+                  <div>
+                    <span class="lab-badge lab-badge--blue">Item #${item.id}</span>
+                    <h3 style="margin: 0 0 0.45rem; font-size: 1rem; text-transform: capitalize;"></h3>
+                    <p style="margin: 0; font-size: 0.87rem; color: var(--text-secondary);"></p>
+                  </div>
+                  <p class="product-price" style="margin-bottom: 0; font-size: 0.82rem;">User ID: ${item.userId} · Bản ghi ${index + 1}</p>
+                </article>
+              `);
+
+              // Dùng .text() để tránh chèn HTML trực tiếp từ dữ liệu API
+              $card.find('h3').text(item.title);
+              $card.find('p').first().text(item.body);
+              $results.append($card);
+            });
+          })
+          .fail(function (xhrObj, textStatus, errorThrown) {
+            $status
+              .attr('class', 'alert-banner alert-banner--danger')
+              .text(`Lỗi tải dữ liệu! Trạng thái: ${textStatus} (HTTP ${xhrObj.status || 'Network Error'} ${errorThrown || ''})`);
+          })
+          .always(function (_, textStatus, xhrOrError) {
+            const statusCode = jqXHR.status;
+            const readyState = jqXHR.readyState;
+            $xhrLog.html(`
+              <p class="console-line">Endpoint: ${endpointUrl}</p>
+              <p class="console-line">jqXHR.readyState = ${readyState} | jqXHR.status = ${statusCode} | textStatus = "${textStatus}"</p>
+            `);
+            console.log('jqXHR completed:', { endpointUrl, statusCode, textStatus, xhrOrError });
+          });
+      }
+
+      $('#btn-fetch-posts').on('click', function () {
+        loadData(VALID_ENDPOINT);
+      });
+
+      $('#btn-test-error').on('click', function () {
+        loadData(INVALID_ENDPOINT);
+      });
+
+      $('#btn-clear-data').on('click', function () {
+        $('#ajax-results').empty();
+        $('#ajax-status')
+          .attr('class', 'alert-banner alert-banner--info')
+          .text('Đã xóa dữ liệu hiển thị. Nhấn "Tải dữ liệu từ API ($.get)" để tải lại.');
+      });
+
+      // Tự động tải dữ liệu mẫu khi mở trang
+      loadData(VALID_ENDPOINT);
+    });
+  </script>
+</body>
+</html>

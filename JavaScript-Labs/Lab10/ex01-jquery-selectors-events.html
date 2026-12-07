@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 10 - Ex01: jQuery Selectors &amp; Events | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 10 · Ex01</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 10</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--amber">Lab 10 · Bài 1</span>
+          <h1 class="section-title">jQuery Selectors &amp; Events (Lọc sản phẩm &amp; Dark/Light Mode)</h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex02-jquery-dom-cart.html">Tiếp theo: Giỏ hàng DOM &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Minh họa jQuery Selectors (<code>$('.product-card')</code>, <code>$('[data-category]')</code>) và Events (<code>.on('click')</code>, <code>.on('mouseenter mouseleave')</code>).
+      </p>
+
+      <div class="action-row" style="justify-content: space-between;">
+        <div class="action-row" style="margin: 0;">
+          <button type="button" class="btn btn-primary btn-sm filter-btn" data-filter="all">Tất cả (6)</button>
+          <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="phone">Điện thoại</button>
+          <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="laptop">Laptop</button>
+          <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="accessory">Phụ kiện</button>
+        </div>
+        <button id="btn-toggle-theme" type="button" class="btn btn-secondary btn-sm">Chuyển Dark Mode</button>
+      </div>
+
+      <div id="catalog-surface" class="demo-surface">
+        <div id="event-status" class="alert-banner alert-banner--info" style="margin-top: 0;">
+          Di chuột hoặc nhấp vào thẻ sản phẩm để xem sự kiện jQuery.
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-category="phone">
+            <div>
+              <span class="lab-badge lab-badge--blue">Điện thoại</span>
+              <h3 style="margin: 0 0 0.35rem; font-size: 1.02rem;">Smartphone Pro X1</h3>
+              <p class="product-meta" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Màn hình OLED 120Hz · 256GB</p>
+            </div>
+            <div>
+              <p class="product-price">18.990.000 đ</p>
+              <button type="button" class="btn btn-primary btn-sm select-product-btn" style="width: 100%;">Chọn xem nhanh</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="laptop">
+            <div>
+              <span class="lab-badge lab-badge--teal">Laptop</span>
+              <h3 style="margin: 0 0 0.35rem; font-size: 1.02rem;">UltraBook Air 14</h3>
+              <p class="product-meta" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">RAM 16GB · SSD 512GB NVMe</p>
+            </div>
+            <div>
+              <p class="product-price">24.500.000 đ</p>
+              <button type="button" class="btn btn-primary btn-sm select-product-btn" style="width: 100%;">Chọn xem nhanh</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="accessory">
+            <div>
+              <span class="lab-badge lab-badge--amber">Phụ kiện</span>
+              <h3 style="margin: 0 0 0.35rem; font-size: 1.02rem;">Tai nghe ANC Studio</h3>
+              <p class="product-meta" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Chống ồn chủ động · Pin 36h</p>
+            </div>
+            <div>
+              <p class="product-price">2.490.000 đ</p>
+              <button type="button" class="btn btn-primary btn-sm select-product-btn" style="width: 100%;">Chọn xem nhanh</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="phone">
+            <div>
+              <span class="lab-badge lab-badge--blue">Điện thoại</span>
+              <h3 style="margin: 0 0 0.35rem; font-size: 1.02rem;">Galaxy Lite 5G</h3>
+              <p class="product-meta" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Pin 5000mAh · Sạc nhanh 45W</p>
+            </div>
+            <div>
+              <p class="product-price">9.290.000 đ</p>
+              <button type="button" class="btn btn-primary btn-sm select-product-btn" style="width: 100%;">Chọn xem nhanh</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="laptop">
+            <div>
+              <span class="lab-badge lab-badge--teal">Laptop</span>
+              <h3 style="margin: 0 0 0.35rem; font-size: 1.02rem;">Creator Pro 16</h3>
+              <p class="product-meta" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">RTX Graphics · Màn 2.5K</p>
+            </div>
+            <div>
+              <p class="product-price">35.900.000 đ</p>
+              <button type="button" class="btn btn-primary btn-sm select-product-btn" style="width: 100%;">Chọn xem nhanh</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="accessory">
+            <div>
+              <span class="lab-badge lab-badge--amber">Phụ kiện</span>
+              <h3 style="margin: 0 0 0.35rem; font-size: 1.02rem;">Bàn phím cơ Wireless</h3>
+              <p class="product-meta" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Hotswap · Đèn nền RGB</p>
+            </div>
+            <div>
+              <p class="product-price">1.650.000 đ</p>
+              <button type="button" class="btn btn-primary btn-sm select-product-btn" style="width: 100%;">Chọn xem nhanh</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      // 1. Lọc thẻ sản phẩm bằng jQuery Selectors
+      $('.filter-btn').on('click', function () {
+        const category = $(this).data('filter');
+
+        $('.filter-btn').removeClass('btn-primary').addClass('btn-outline');
+        $(this).removeClass('btn-outline').addClass('btn-primary');
+
+        if (category === 'all') {
+          $('.product-card').show();
+          $('#event-status').text('Đang hiển thị tất cả 6 sản phẩm.');
+        } else {
+          $('.product-card').hide();
+          $(`.product-card[data-category="${category}"]`).show();
+          const count = $(`.product-card[data-category="${category}"]`).length;
+          $('#event-status').text(`Đang lọc danh mục "${$(this).text()}" (${count} sản phẩm).`);
+        }
+      });
+
+      // 2. Chuyển đổi Dark / Light Mode cho khu vực trưng bày
+      $('#btn-toggle-theme').on('click', function () {
+        const $surface = $('#catalog-surface');
+        $surface.toggleClass('is-dark');
+        const isDark = $surface.hasClass('is-dark');
+        $(this).text(isDark ? 'Chuyển Light Mode' : 'Chuyển Dark Mode');
+        $('#event-status').text(`Đã chuyển giao diện khu vực sản phẩm sang ${isDark ? 'Dark Mode' : 'Light Mode'}.`);
+      });
+
+      // 3. Sự kiện hover (mouseenter / mouseleave) và click trên thẻ sản phẩm
+      $('.product-card').on('mouseenter', function () {
+        $(this).addClass('is-highlighted');
+      }).on('mouseleave', function () {
+        $(this).removeClass('is-highlighted');
+      });
+
+      $('.select-product-btn').on('click', function () {
+        const title = $(this).closest('.product-card').find('h3').text();
+        const price = $(this).closest('.product-card').find('.product-price').text();
+        $('#event-status')
+          .removeClass('alert-banner--info')
+          .addClass('alert-banner--success')
+          .text(`Bạn đang xem nhanh: ${title} (${price})`);
+      });
+    });
+  </script>
+</body>
+</html>

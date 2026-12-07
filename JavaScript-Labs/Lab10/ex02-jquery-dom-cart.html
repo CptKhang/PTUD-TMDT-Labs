@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 10 - Ex02: Giỏ hàng TMĐT mini (jQuery DOM) | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 10 · Ex02</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 10</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--amber">Lab 10 · Bài 2</span>
+          <h1 class="section-title">Giỏ hàng TMĐT mini bằng thao tác DOM jQuery</h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex03-jquery-animation.html">Tiếp theo: Animation &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Thêm sản phẩm vào giỏ, tăng/giảm số lượng hoặc xóa sản phẩm để thấy jQuery cập nhật DOM và tổng tiền theo thời gian thực.
+      </p>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div>
+            <h3 style="margin: 0 0 0.25rem; font-size: 1rem;">Chuột không dây Ergonomic</h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">Cảm biến 4000 DPI · Bluetooth</p>
+          </div>
+          <div>
+            <p class="product-price">590.000 đ</p>
+            <button type="button" class="btn btn-primary btn-sm add-to-cart" data-id="P01" data-name="Chuột không dây Ergonomic" data-price="590000" style="width: 100%;">
+              + Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <h3 style="margin: 0 0 0.25rem; font-size: 1rem;">Bàn phím cơ KeyPro 75%</h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">Gasket Mount · Switch Linear</p>
+          </div>
+          <div>
+            <p class="product-price">1.450.000 đ</p>
+            <button type="button" class="btn btn-primary btn-sm add-to-cart" data-id="P02" data-name="Bàn phím cơ KeyPro 75%" data-price="1450000" style="width: 100%;">
+              + Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <h3 style="margin: 0 0 0.25rem; font-size: 1rem;">Tai nghe TWS Hi-Fi</h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">Kháng nước IPX5 · Sạc Type-C</p>
+          </div>
+          <div>
+            <p class="product-price">890.000 đ</p>
+            <button type="button" class="btn btn-primary btn-sm add-to-cart" data-id="P03" data-name="Tai nghe TWS Hi-Fi" data-price="890000" style="width: 100%;">
+              + Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <h3 style="margin: 0 0 0.25rem; font-size: 1rem;">Giá đỡ Laptop Nhôm</h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">Gấp gọn · Điều chỉnh 6 góc</p>
+          </div>
+          <div>
+            <p class="product-price">320.000 đ</p>
+            <button type="button" class="btn btn-primary btn-sm add-to-cart" data-id="P04" data-name="Giá đỡ Laptop Nhôm" data-price="320000" style="width: 100%;">
+              + Thêm vào giỏ
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Giỏ hàng của bạn</span>
+          <h2 class="section-title">Chi tiết đơn hàng (<span id="cart-total-qty">0</span> sản phẩm)</h2>
+        </div>
+        <button id="btn-clear-cart" type="button" class="btn btn-outline btn-sm">Xóa toàn bộ giỏ</button>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sản phẩm</th>
+              <th>Đơn giá</th>
+              <th>Số lượng</th>
+              <th>Thành tiền</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="cart-body"></tbody>
+        </table>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom: 0;">
+        <div class="stat-box">
+          <span class="stat-label">Tổng số lượng</span>
+          <span id="summary-qty" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Tổng thanh toán</span>
+          <span id="summary-total" class="stat-value" style="color: #2563eb;">0 đ</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      let cart = [
+        { id: 'P01', name: 'Chuột không dây Ergonomic', price: 590000, qty: 1 }
+      ];
+
+      function formatCurrency(amount) {
+        return amount.toLocaleString('vi-VN') + ' đ';
+      }
+
+      function renderCart() {
+        const $tbody = $('#cart-body');
+        $tbody.empty();
+
+        if (cart.length === 0) {
+          $tbody.append(
+            '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Giỏ hàng đang trống. Hãy thêm sản phẩm phía trên!</td></tr>'
+          );
+          $('#cart-total-qty').text(0);
+          $('#summary-qty').text(0);
+          $('#summary-total').text('0 đ');
+          return;
+        }
+
+        let totalQty = 0;
+        let totalAmount = 0;
+
+        $.each(cart, function (_, item) {
+          const lineTotal = item.price * item.qty;
+          totalQty += item.qty;
+          totalAmount += lineTotal;
+
+          const $row = $(`
+            <tr data-id="${item.id}">
+              <td><strong>${item.name}</strong></td>
+              <td>${formatCurrency(item.price)}</td>
+              <td>
+                <div style="display: inline-flex; align-items: center; gap: 0.45rem;">
+                  <button type="button" class="btn btn-outline btn-sm qty-decrease" aria-label="Giảm số lượng">-</button>
+                  <strong style="min-width: 24px; text-align: center;">${item.qty}</strong>
+                  <button type="button" class="btn btn-outline btn-sm qty-increase" aria-label="Tăng số lượng">+</button>
+                </div>
+              </td>
+              <td><strong>${formatCurrency(lineTotal)}</strong></td>
+              <td>
+                <button type="button" class="btn btn-danger btn-sm remove-item">Xóa</button>
+              </td>
+            </tr>
+          `);
+
+          $tbody.append($row);
+        });
+
+        $('#cart-total-qty').text(totalQty);
+        $('#summary-qty').text(totalQty);
+        $('#summary-total').text(formatCurrency(totalAmount));
+      }
+
+      // Thêm vào giỏ hàng
+      $('.add-to-cart').on('click', function () {
+        const id = $(this).data('id');
+        const name = $(this).data('name');
+        const price = Number($(this).data('price'));
+
+        const existing = cart.find((item) => item.id === id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id, name, price, qty: 1 });
+        }
+        renderCart();
+      });
+
+      // Delegation cho các nút tăng/giảm/xóa trong bảng giỏ hàng
+      $('#cart-body').on('click', '.qty-increase', function () {
+        const id = $(this).closest('tr').data('id');
+        const item = cart.find((x) => x.id === id);
+        if (item) {
+          item.qty += 1;
+          renderCart();
+        }
+      });
+
+      $('#cart-body').on('click', '.qty-decrease', function () {
+        const id = $(this).closest('tr').data('id');
+        const item = cart.find((x) => x.id === id);
+        if (item) {
+          if (item.qty > 1) {
+            item.qty -= 1;
+          } else {
+            cart = cart.filter((x) => x.id !== id);
+          }
+          renderCart();
+        }
+      });
+
+      $('#cart-body').on('click', '.remove-item', function () {
+        const id = $(this).closest('tr').data('id');
+        cart = cart.filter((x) => x.id !== id);
+        renderCart();
+      });
+
+      $('#btn-clear-cart').on('click', function () {
+        cart = [];
+        renderCart();
+      });
+
+      renderCart();
+    });
+  </script>
+</body>
+</html>

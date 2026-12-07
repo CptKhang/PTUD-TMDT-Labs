@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 10 - Ex03: jQuery Animation | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .promo-banner {
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      margin-top: 1rem;
+    }
+
+    .voucher-drawer {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      color: #92400e;
+    }
+
+    .gift-stage {
+      position: relative;
+      height: 150px;
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .gift-box {
+      position: absolute;
+      left: 16px;
+      top: 28px;
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 10 · Ex03</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 10</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--amber">Lab 10 · Bài 3</span>
+          <h1 class="section-title">Hiệu ứng &amp; Hoạt ảnh jQuery (<code>fadeIn</code>, <code>fadeOut</code>, <code>slideToggle</code>, <code>animate</code>)</h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex04-jquery-ajax-get.html">Tiếp theo: AJAX GET &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Thử nghiệm các hiệu ứng jQuery trong ngữ cảnh banner khuyến mãi và hộp quà ưu đãi trên website Thương mại điện tử.
+      </p>
+
+      <div class="action-row">
+        <button id="btn-fade-out" type="button" class="btn btn-outline btn-sm">fadeOut() Banner</button>
+        <button id="btn-fade-in" type="button" class="btn btn-primary btn-sm">fadeIn() Banner</button>
+        <button id="btn-slide-toggle" type="button" class="btn btn-success btn-sm">slideToggle() Mã giảm giá</button>
+        <button id="btn-animate-gift" type="button" class="btn btn-secondary btn-sm">animate() Hộp quà</button>
+        <button id="btn-reset-gift" type="button" class="btn btn-outline btn-sm">Đặt lại hộp quà</button>
+      </div>
+
+      <div id="promo-banner" class="promo-banner">
+        <h2 style="margin: 0 0 0.35rem; font-size: 1.25rem;">SIÊU SALE TMĐT CUỐI TUẦN – GIẢM ĐẾN 40%</h2>
+        <p style="margin: 0; opacity: 0.92;">
+          Miễn phí vận chuyển toàn quốc cho đơn hàng từ 299.000 đ khi áp dụng voucher thành viên.
+        </p>
+      </div>
+
+      <div id="voucher-drawer" class="voucher-drawer">
+        <strong>Mã ưu đãi độc quyền:</strong> <code>JQUERY2026</code> &mdash; Giảm thêm 50.000 đ khi thanh toán trực tuyến!
+      </div>
+
+      <div class="gift-stage">
+        <div id="gift-box" class="gift-box">
+          <span>HỘP QUÀ</span>
+          <small style="font-weight: 500; opacity: 0.9;">Flash Sale</small>
+        </div>
+      </div>
+
+      <div id="anim-status" class="alert-banner alert-banner--info" aria-live="polite">
+        Nhấn các nút phía trên để quan sát từng hiệu ứng hoạt ảnh jQuery.
+      </div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      $('#btn-fade-out').on('click', function () {
+        $('#promo-banner').fadeOut(450, function () {
+          $('#anim-status').text('Đã chạy hiệu ứng fadeOut() ẩn banner khuyến mãi.');
+        });
+      });
+
+      $('#btn-fade-in').on('click', function () {
+        $('#promo-banner').fadeIn(450, function () {
+          $('#anim-status').text('Đã chạy hiệu ứng fadeIn() hiển thị lại banner khuyến mãi.');
+        });
+      });
+
+      $('#btn-slide-toggle').on('click', function () {
+        $('#voucher-drawer').slideToggle(350, function () {
+          const isVisible = $(this).is(':visible');
+          $('#anim-status').text(
+            isVisible
+              ? 'slideToggle(): Đã trượt mở ngăn mã giảm giá JQUERY2026.'
+              : 'slideToggle(): Đã trượt đóng ngăn mã giảm giá.'
+          );
+        });
+      });
+
+      $('#btn-animate-gift').on('click', function () {
+        const $box = $('#gift-box');
+        const maxMove = Math.max(120, $('.gift-stage').width() - 150);
+
+        $box.stop(true).animate(
+          {
+            left: maxMove + 'px',
+            width: '124px',
+            height: '112px',
+            opacity: 0.95
+          },
+          650,
+          function () {
+            $('#anim-status').text('animate(): Hộp quà khuyến mãi đã di chuyển và phóng to thành công!');
+          }
+        );
+      });
+
+      $('#btn-reset-gift').on('click', function () {
+        $('#gift-box').stop(true).animate(
+          {
+            left: '16px',
+            width: '96px',
+            height: '96px',
+            opacity: 1
+          },
+          400,
+          function () {
+            $('#anim-status').text('Đã đưa hộp quà về vị trí ban đầu.');
+          }
+        );
+      });
+    });
+  </script>
+</body>
+</html>
