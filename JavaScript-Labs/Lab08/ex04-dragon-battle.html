@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 - Ex04: Trận đấu Diệt Rồng | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 08 · Ex04</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 08</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--blue">Quest 5 &amp; 6 · Bài 5, 6, 7</span>
+          <h1 class="section-title">Trận đấu Diệt Rồng (Anh Hùng vs Rồng Già)</h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex05-object-array.html">Tiếp theo: Quest 7 &amp; 8 &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Mô phỏng giao chiến theo lượt giữa <strong>Anh Hùng Phạm Đức Tài</strong> và <strong>Rồng Già</strong>
+        (<code>dragonHealth = 600</code>, <code>dragonStr = 100</code>, <code>dragonAgi = 15</code>, <code>dragonInt = 80</code>),
+        tách riêng hàm <code>tinhNeDon(agi)</code> và <code>tinhMauConLai(mauHienTai, satThuong)</code>.
+      </p>
+
+      <div class="action-row">
+        <button id="btn-attack" type="button" class="btn btn-primary">Tấn công (1 lượt)</button>
+        <button id="btn-auto-battle" type="button" class="btn btn-success">Bắt đầu trận đấu (Tự động)</button>
+        <button id="btn-reset-battle" type="button" class="btn btn-outline">Chơi lại</button>
+      </div>
+
+      <div class="arena-grid">
+        <!-- Thẻ Anh Hùng -->
+        <article id="hero-card" class="combatant-card combatant-card--hero">
+          <div class="combatant-header">
+            <h2 class="combatant-name">Anh Hùng: Phạm Đức Tài</h2>
+            <span class="lab-badge lab-badge--blue" style="margin: 0;">Hero</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700;">
+            <span>HP (Máu)</span>
+            <span id="hero-hp-text" style="font-family: 'JetBrains Mono', monospace;">550 / 550</span>
+          </div>
+          <div class="hp-bar-track">
+            <div id="hero-hp-bar" class="hp-bar-fill hp-bar-fill--hero" style="width: 100%;"></div>
+          </div>
+          <p style="margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--text-secondary);">
+            STR: <strong>95</strong> &middot; AGI: <strong>35</strong> (Né ~35%) &middot; INT: <strong>70</strong>
+          </p>
+          <div id="hero-status" class="combatant-status">Sẵn sàng xuất kích!</div>
+        </article>
+
+        <!-- Thẻ Rồng Già -->
+        <article id="dragon-card" class="combatant-card combatant-card--dragon">
+          <div class="combatant-header">
+            <h2 class="combatant-name">Rồng Già Cổ Đại</h2>
+            <span class="lab-badge lab-badge--amber" style="margin: 0;">Boss</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700;">
+            <span>HP (Máu)</span>
+            <span id="dragon-hp-text" style="font-family: 'JetBrains Mono', monospace;">600 / 600</span>
+          </div>
+          <div class="hp-bar-track">
+            <div id="dragon-hp-bar" class="hp-bar-fill hp-bar-fill--dragon" style="width: 100%;"></div>
+          </div>
+          <p style="margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--text-secondary);">
+            STR: <strong>100</strong> &middot; AGI: <strong>15</strong> (Né ~15%) &middot; INT: <strong>80</strong>
+          </p>
+          <div id="dragon-status" class="combatant-status">Đang gầm thét chờ chiến đấu!</div>
+        </article>
+      </div>
+
+      <div id="battle-result" class="alert-banner alert-banner--info" aria-live="polite">
+        Nhấn "Tấn công (1 lượt)" hoặc "Bắt đầu trận đấu (Tự động)" để giao chiến.
+      </div>
+
+      <h3 style="margin: 1.5rem 0 0.5rem; font-size: 1.05rem;">Lịch sử từng lượt đánh</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Lượt</th>
+              <th>Anh Hùng tấn công</th>
+              <th>Rồng Già phản công</th>
+              <th>HP Anh Hùng</th>
+              <th>HP Rồng Già</th>
+            </tr>
+          </thead>
+          <tbody id="battle-log-body">
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted);">Chưa có lượt đánh nào.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const HERO_BASE = {
+      name: 'Phạm Đức Tài',
+      maxHealth: 550,
+      str: 95,
+      agi: 35,
+      int: 70
+    };
+
+    const DRAGON_BASE = {
+      name: 'Rồng Già',
+      maxHealth: 600,
+      str: 100,
+      agi: 15,
+      int: 80
+    };
+
+    let heroHealth = HERO_BASE.maxHealth;
+    let dragonHealth = DRAGON_BASE.maxHealth;
+    let dragonStr = DRAGON_BASE.str;
+    let dragonAgi = DRAGON_BASE.agi;
+    let dragonInt = DRAGON_BASE.int;
+    let turnCount = 0;
+    let isBattleOver = false;
+    let autoTimer = null;
+
+    const heroCard = document.getElementById('hero-card');
+    const dragonCard = document.getElementById('dragon-card');
+    const btnAttack = document.getElementById('btn-attack');
+    const btnAuto = document.getElementById('btn-auto-battle');
+    const btnReset = document.getElementById('btn-reset-battle');
+    const logBody = document.getElementById('battle-log-body');
+
+    /**
+     * Hàm tách riêng 1: Tính khả năng né đòn dựa trên chỉ số Agility
+     * @param {number} defenderAgi - Chỉ số nhanh nhẹn của bên phòng thủ
+     * @returns {boolean} true nếu né đòn thành công
+     */
+    function tinhNeDon(defenderAgi) {
+      const dodgeChance = Math.min(defenderAgi, 45); // Giới hạn tỷ lệ né tối đa 45%
+      return Math.random() * 100 < dodgeChance;
+    }
+
+    /**
+     * Hàm tách riêng 2: Tính lượng máu còn lại sau khi nhận sát thương
+     * @param {number} mauHienTai - Máu trước khi trúng đòn
+     * @param {number} satThuong - Lượng sát thương phải chịu
+     * @returns {number} Lượng máu còn lại (>= 0)
+     */
+    function tinhMauConLai(mauHienTai, satThuong) {
+      return Math.max(0, mauHienTai - satThuong);
+    }
+
+    function tinhSatThuong(str, intel) {
+      const baseDamage = Math.round(str * 0.8 + intel * 0.4);
+      const variance = Math.floor(Math.random() * 21) - 5; // -5 đến +15
+      return Math.max(20, baseDamage + variance);
+    }
+
+    function triggerCardAnimation(cardEl, className) {
+      cardEl.classList.remove('is-hit', 'is-dodged');
+      void cardEl.offsetWidth; // Reflow để kích hoạt lại animation
+      cardEl.classList.add(className);
+    }
+
+    function updateHealthBars() {
+      const heroPct = Math.round((heroHealth / HERO_BASE.maxHealth) * 100);
+      const dragonPct = Math.round((dragonHealth / DRAGON_BASE.maxHealth) * 100);
+
+      document.getElementById('hero-hp-text').textContent = `${heroHealth} / ${HERO_BASE.maxHealth}`;
+      document.getElementById('hero-hp-bar').style.width = `${heroPct}%`;
+
+      document.getElementById('dragon-hp-text').textContent = `${dragonHealth} / ${DRAGON_BASE.maxHealth}`;
+      document.getElementById('dragon-hp-bar').style.width = `${dragonPct}%`;
+    }
+
+    function executeTurn() {
+      if (isBattleOver) return;
+
+      if (turnCount === 0) {
+        logBody.innerHTML = '';
+      }
+      turnCount += 1;
+
+      let heroActionText = '';
+      let dragonActionText = 'Không thể phản công (đã gục)';
+
+      // 1. Anh Hùng tấn công Rồng Già
+      const dragonDodged = tinhNeDon(dragonAgi);
+      if (dragonDodged) {
+        heroActionText = 'Rồng Già NÉ ĐÒN!';
+        document.getElementById('dragon-status').textContent = 'Né đòn thành công!';
+        document.getElementById('dragon-status').style.color = '#059669';
+        triggerCardAnimation(dragonCard, 'is-dodged');
+      } else {
+        const heroDmg = tinhSatThuong(HERO_BASE.str, HERO_BASE.int);
+        dragonHealth = tinhMauConLai(dragonHealth, heroDmg);
+        heroActionText = `Trúng đòn (-${heroDmg} HP)`;
+        document.getElementById('dragon-status').textContent = `Trúng đòn mất ${heroDmg} HP!`;
+        document.getElementById('dragon-status').style.color = '#dc2626';
+        triggerCardAnimation(dragonCard, 'is-hit');
+      }
+
+      // 2. Rồng Già phản công nếu còn máu
+      if (dragonHealth > 0) {
+        const heroDodged = tinhNeDon(HERO_BASE.agi);
+        if (heroDodged) {
+          dragonActionText = 'Anh Hùng NÉ ĐÒN!';
+          document.getElementById('hero-status').textContent = 'Né đòn ngoạn mục!';
+          document.getElementById('hero-status').style.color = '#059669';
+          triggerCardAnimation(heroCard, 'is-dodged');
+        } else {
+          const dragonDmg = tinhSatThuong(dragonStr, dragonInt);
+          heroHealth = tinhMauConLai(heroHealth, dragonDmg);
+          dragonActionText = `Phun lửa (-${dragonDmg} HP)`;
+          document.getElementById('hero-status').textContent = `Trúng đòn mất ${dragonDmg} HP!`;
+          document.getElementById('hero-status').style.color = '#dc2626';
+          triggerCardAnimation(heroCard, 'is-hit');
+        }
+      }
+
+      updateHealthBars();
+
+      // Ghi lịch sử lượt đánh
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td><strong>Lượt ${turnCount}</strong></td>
+        <td>${heroActionText}</td>
+        <td>${dragonActionText}</td>
+        <td><strong>${heroHealth}</strong></td>
+        <td><strong>${dragonHealth}</strong></td>
+      `;
+      logBody.appendChild(row);
+
+      checkBattleEnd();
+    }
+
+    function checkBattleEnd() {
+      const resultEl = document.getElementById('battle-result');
+      if (dragonHealth <= 0) {
+        isBattleOver = true;
+        stopAutoBattle();
+        btnAttack.disabled = true;
+        btnAuto.disabled = true;
+        resultEl.className = 'alert-banner alert-banner--success';
+        resultEl.textContent = `CHIẾN THẮNG! Anh Hùng Phạm Đức Tài đã hạ gục Rồng Già sau ${turnCount} lượt đấu!`;
+      } else if (heroHealth <= 0) {
+        isBattleOver = true;
+        stopAutoBattle();
+        btnAttack.disabled = true;
+        btnAuto.disabled = true;
+        resultEl.className = 'alert-banner alert-banner--danger';
+        resultEl.textContent = `THẤT BẠI! Rồng Già đã đánh bại Anh Hùng ở lượt ${turnCount}. Nhấn "Chơi lại" để phục thù!`;
+      } else {
+        resultEl.className = 'alert-banner alert-banner--info';
+        resultEl.textContent = `Hết lượt ${turnCount}: Anh Hùng còn ${heroHealth} HP | Rồng Già còn ${dragonHealth} HP.`;
+      }
+    }
+
+    function startAutoBattle() {
+      if (isBattleOver || autoTimer !== null) return;
+      btnAuto.disabled = true;
+      executeTurn();
+      autoTimer = setInterval(() => {
+        if (isBattleOver) {
+          stopAutoBattle();
+        } else {
+          executeTurn();
+        }
+      }, 650);
+    }
+
+    function stopAutoBattle() {
+      if (autoTimer !== null) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function resetBattle() {
+      stopAutoBattle();
+      heroHealth = HERO_BASE.maxHealth;
+      dragonHealth = DRAGON_BASE.maxHealth;
+      turnCount = 0;
+      isBattleOver = false;
+      btnAttack.disabled = false;
+      btnAuto.disabled = false;
+
+      heroCard.classList.remove('is-hit', 'is-dodged');
+      dragonCard.classList.remove('is-hit', 'is-dodged');
+      document.getElementById('hero-status').textContent = 'Sẵn sàng xuất kích!';
+      document.getElementById('hero-status').style.color = 'inherit';
+      document.getElementById('dragon-status').textContent = 'Đang gầm thét chờ chiến đấu!';
+      document.getElementById('dragon-status').style.color = 'inherit';
+
+      const resultEl = document.getElementById('battle-result');
+      resultEl.className = 'alert-banner alert-banner--info';
+      resultEl.textContent = 'Nhấn "Tấn công (1 lượt)" hoặc "Bắt đầu trận đấu (Tự động)" để giao chiến.';
+
+      logBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Chưa có lượt đánh nào.</td></tr>';
+      updateHealthBars();
+    }
+
+    btnAttack.addEventListener('click', executeTurn);
+    btnAuto.addEventListener('click', startAutoBattle);
+    btnReset.addEventListener('click', resetBattle);
+  </script>
+</body>
+</html>

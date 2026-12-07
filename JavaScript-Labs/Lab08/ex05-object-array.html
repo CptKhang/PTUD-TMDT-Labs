@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 - Ex05: Đối tượng &amp; Mảng | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 08 · Ex05</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 08</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Quest 7: Đối tượng AnhHung -->
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--blue">Quest 7 · Bài 8</span>
+          <h1 class="section-title">Đối tượng <code>AnhHung</code> và các phương thức hành động</h1>
+        </div>
+      </div>
+
+      <p class="intro-text">
+        Khởi tạo đối tượng <code>AnhHung</code> với đầy đủ thuộc tính và 4 phương thức:
+        <code>di()</code>, <code>chay()</code>, <code>nhay()</code>, <code>ngu()</code>. Nhấn các nút bên dưới để gọi phương thức tương ứng.
+      </p>
+
+      <div id="hero-props" class="stats-grid"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" data-method="di">Gọi AnhHung.di()</button>
+        <button type="button" class="btn btn-success" data-method="chay">Gọi AnhHung.chay()</button>
+        <button type="button" class="btn btn-outline" data-method="nhay">Gọi AnhHung.nhay()</button>
+        <button type="button" class="btn btn-secondary" data-method="ngu">Gọi AnhHung.ngu()</button>
+      </div>
+
+      <div id="method-output" class="alert-banner alert-banner--info" aria-live="polite">
+        Hãy nhấn một nút hành động ở trên để thử nghiệm phương thức của đối tượng <code>AnhHung</code>.
+      </div>
+    </section>
+
+    <!-- Quest 8: Mảng & Vòng lặp hỏi 3 câu -->
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--teal">Quest 8 · Bài 9</span>
+          <h2 class="section-title">Mảng &amp; Vòng lặp khảo sát 3 câu hỏi qua <code>prompt()</code></h2>
+        </div>
+      </div>
+
+      <p class="intro-text">
+        Sử dụng vòng lặp <code>for</code> kết hợp <code>prompt()</code> để hỏi lần lượt 3 câu hỏi, lưu vào mảng và xuất kết quả ra giao diện HTML.
+      </p>
+
+      <div class="action-row">
+        <button id="btn-start-survey" type="button" class="btn btn-primary">Bắt đầu khảo sát (Mở 3 prompt)</button>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Câu hỏi</th>
+              <th>Câu trả lời lưu trong mảng</th>
+            </tr>
+          </thead>
+          <tbody id="survey-table-body">
+            <tr>
+              <td colspan="3" style="text-align: center; color: var(--text-muted);">
+                Nhấn "Bắt đầu khảo sát (Mở 3 prompt)" để nhập câu trả lời vào mảng.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Bài 8: Đối tượng AnhHung
+    const AnhHung = {
+      ten: 'Phạm Đức Tài',
+      mssv: '33241026156',
+      lop: 'VB2K27.4',
+      phancap: 'Chiến Binh',
+      level: 2,
+      xp: 350,
+      skillPoints: 40,
+      strength: 89,
+      agility: 68,
+      intel: 28,
+      di() {
+        return `${this.ten} (${this.phancap}) đang đi bộ tuần tra khắp vương quốc JavaScript.`;
+      },
+      chay() {
+        return `${this.ten} đang chạy nước rút với chỉ số Agility = ${this.agility}!`;
+      },
+      nhay() {
+        return `${this.ten} bật nhảy qua chướng ngại vật để né đòn tấn công!`;
+      },
+      ngu() {
+        return `${this.ten} đang ngủ nghỉ tại doanh trại để hồi phục thể lực và XP.`;
+      }
+    };
+
+    // Hiển thị thuộc tính của đối tượng AnhHung
+    const propItems = [
+      ['Tên', AnhHung.ten],
+      ['MSSV', AnhHung.mssv],
+      ['Phân cấp', AnhHung.phancap],
+      ['Level / XP', `Lv.${AnhHung.level} (${AnhHung.xp} XP)`],
+      ['STR / AGI / INT', `${AnhHung.strength} / ${AnhHung.agility} / ${AnhHung.intel}`]
+    ];
+
+    const propsContainer = document.getElementById('hero-props');
+    propItems.forEach(([label, value]) => {
+      const box = document.createElement('div');
+      box.className = 'stat-box';
+      box.innerHTML = `<span class="stat-label">${label}</span><span class="stat-value" style="font-size: 1rem;">${value}</span>`;
+      propsContainer.appendChild(box);
+    });
+
+    const methodOutput = document.getElementById('method-output');
+    document.querySelectorAll('[data-method]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const methodName = btn.getAttribute('data-method');
+        const message = AnhHung[methodName]();
+        console.log(`AnhHung.${methodName}() ->`, message);
+        methodOutput.className = 'alert-banner alert-banner--success';
+        methodOutput.textContent = message;
+      });
+    });
+
+    // Bài 9: Mảng + vòng lặp + prompt() 3 câu hỏi
+    const cauHoi = [
+      'Bạn có người yêu chưa?',
+      'Bạn có thích ăn rau dền không?',
+      'Người yêu bạn có thích ăn rau dền không?'
+    ];
+
+    function runSurvey() {
+      const cauTraLoi = [];
+      for (let i = 0; i < cauHoi.length; i += 1) {
+        const answer = prompt(`Câu hỏi ${i + 1}/${cauHoi.length}:\n${cauHoi[i]}`);
+        cauTraLoi.push(answer === null || answer.trim() === '' ? '(Bỏ trống / Hủy)' : answer.trim());
+      }
+
+      console.log('Mảng câu trả lời:', cauTraLoi);
+
+      const tbody = document.getElementById('survey-table-body');
+      tbody.innerHTML = '';
+      for (let i = 0; i < cauHoi.length; i += 1) {
+        const tr = document.createElement('tr');
+        const tdIdx = document.createElement('td');
+        tdIdx.innerHTML = `<strong>#${i + 1}</strong>`;
+
+        const tdQuestion = document.createElement('td');
+        tdQuestion.textContent = cauHoi[i];
+
+        const tdAnswer = document.createElement('td');
+        tdAnswer.textContent = cauTraLoi[i];
+
+        tr.appendChild(tdIdx);
+        tr.appendChild(tdQuestion);
+        tr.appendChild(tdAnswer);
+        tbody.appendChild(tr);
+      }
+    }
+
+    document.getElementById('btn-start-survey').addEventListener('click', runSurvey);
+  </script>
+</body>
+</html>

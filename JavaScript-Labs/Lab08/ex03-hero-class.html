@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 - Ex03: Chọn phân cấp Anh Hùng | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 08 · Ex03</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 08</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--blue">Quest 4 · Bài 4</span>
+          <h1 class="section-title">Chọn phân cấp Anh Hùng bằng <code>prompt()</code></h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex04-dragon-battle.html">Tiếp theo: Diệt Rồng &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Nhấn nút bên dưới để mở hộp thoại <code>prompt()</code> và nhập lựa chọn phân cấp:
+        <strong>a</strong> (Chiến Binh: +30 Strength, -10 Agility),
+        <strong>b</strong> (Sát Thủ: kiểm tra trí nhớ tên <em>"Phạm Đức Tài"</em>, nếu đúng +30 Agility, +10 Strength),
+        <strong>c</strong> (Thợ Săn: +25 Intel, +15 Agility).
+      </p>
+
+      <div class="action-row">
+        <button id="btn-choose-class" type="button" class="btn btn-primary">Chọn phân cấp (Mở prompt)</button>
+        <button id="btn-reset-class" type="button" class="btn btn-outline">Đặt lại chỉ số gốc</button>
+      </div>
+
+      <div id="class-banner" class="alert-banner alert-banner--info" aria-live="polite">
+        Chưa chọn phân cấp. Nhấn "Chọn phân cấp (Mở prompt)" để bắt đầu.
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Phân cấp (phancap)</span>
+          <span id="out-phancap" class="stat-value" style="font-size: 1.05rem;">Chưa chọn</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Strength</span>
+          <span id="out-str" class="stat-value" style="color: #dc2626;">59</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Agility</span>
+          <span id="out-agi" class="stat-value" style="color: #059669;">78</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Intel</span>
+          <span id="out-int" class="stat-value" style="color: #2563eb;">28</span>
+        </div>
+      </div>
+
+      <div class="console-box">
+        <span class="console-title">&gt;_ Nhật ký chọn phân cấp</span>
+        <div id="class-log">
+          <p class="console-line">Chỉ số gốc (Level 2): strength = 59, agility = 78, intel = 28</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const HERO_NAME = 'Phạm Đức Tài';
+    let phancap = 'Chưa chọn';
+    let strength = 59;
+    let agility = 78;
+    let intel = 28;
+
+    function resetStats() {
+      phancap = 'Chưa chọn';
+      strength = 59;
+      agility = 78;
+      intel = 28;
+      updateUI('Đã đặt lại chỉ số gốc. Nhấn "Chọn phân cấp (Mở prompt)" để chọn lại.', 'info', [
+        'Đặt lại chỉ số gốc: strength = 59, agility = 78, intel = 28'
+      ]);
+    }
+
+    function chooseHeroClass() {
+      // Khởi tạo lại chỉ số gốc trước khi cộng phân cấp mới
+      strength = 59;
+      agility = 78;
+      intel = 28;
+
+      const choice = prompt(
+        'Chọn phân cấp Anh Hùng của bạn:\n' +
+        'a. Chiến Binh (+30 Strength, -10 Agility)\n' +
+        'b. Sát Thủ (+30 Agility, +10 Strength - cần nhập đúng tên)\n' +
+        'c. Thợ Săn (+25 Intel, +15 Agility)'
+      );
+
+      if (choice === null) {
+        updateUI('Bạn đã hủy hộp thoại chọn phân cấp.', 'warning', ['Người dùng đã hủy prompt().']);
+        return;
+      }
+
+      const normalized = choice.trim().toLowerCase();
+
+      if (normalized === 'a') {
+        phancap = 'Chiến Binh';
+        strength += 30;
+        agility = Math.max(0, agility - 10);
+        updateUI(
+          'Bạn đã trở thành Chiến Binh! Sức mạnh tăng vượt bậc (+30 Strength, -10 Agility).',
+          'success',
+          [`Lựa chọn: "a" -> phancap = "${phancap}"`, `Chỉ số mới: STR=${strength}, AGI=${agility}, INT=${intel}`]
+        );
+      } else if (normalized === 'b') {
+        const recallName = prompt('Thử thách Sát Thủ: Hãy nhập lại chính xác họ tên anh hùng của bạn để kiểm tra trí nhớ:');
+        if (recallName !== null && recallName.trim().toLowerCase() === HERO_NAME.toLowerCase()) {
+          phancap = 'Sát Thủ';
+          agility += 30;
+          strength += 10;
+          updateUI(
+            `Kiểm tra trí nhớ thành công ("${HERO_NAME}")! Bạn chính thức trở thành Sát Thủ (+30 Agility, +10 Strength).`,
+            'success',
+            [`Lựa chọn: "b" | Nhập lại tên: "${recallName}" (ĐÚNG)`, `phancap = "${phancap}" -> STR=${strength}, AGI=${agility}, INT=${intel}`]
+          );
+        } else {
+          phancap = 'Tân Binh (Chưa đạt Sát Thủ)';
+          updateUI(
+            `Bạn nhập chưa đúng tên anh hùng ("${HERO_NAME}"), chưa thể nhận phân cấp Sát Thủ. Hãy thử lại!`,
+            'danger',
+            [`Lựa chọn: "b" | Nhập lại tên: "${recallName ?? 'Hủy'}" (SAI)`, `Giữ nguyên chỉ số gốc: STR=${strength}, AGI=${agility}, INT=${intel}`]
+          );
+        }
+      } else if (normalized === 'c') {
+        phancap = 'Thợ Săn';
+        intel += 25;
+        agility += 15;
+        updateUI(
+          'Bạn đã trở thành Thợ Săn! Trí tuệ và sự nhanh nhẹn gia tăng (+25 Intel, +15 Agility).',
+          'success',
+          [`Lựa chọn: "c" -> phancap = "${phancap}"`, `Chỉ số mới: STR=${strength}, AGI=${agility}, INT=${intel}`]
+        );
+      } else {
+        phancap = 'Không hợp lệ';
+        updateUI(
+          `Lựa chọn "${choice}" không hợp lệ. Vui lòng nhập a, b hoặc c.`,
+          'warning',
+          [`Lựa chọn "${choice}" không khớp a, b, c.`]
+        );
+      }
+    }
+
+    function updateUI(message, tone, logLines) {
+      document.getElementById('out-phancap').textContent = phancap;
+      document.getElementById('out-str').textContent = strength;
+      document.getElementById('out-agi').textContent = agility;
+      document.getElementById('out-int').textContent = intel;
+
+      const banner = document.getElementById('class-banner');
+      banner.textContent = message;
+      banner.className = `alert-banner alert-banner--${tone}`;
+
+      const logEl = document.getElementById('class-log');
+      logEl.innerHTML = '';
+      logLines.forEach((line) => {
+        const p = document.createElement('p');
+        p.className = 'console-line';
+        p.textContent = line;
+        logEl.appendChild(p);
+      });
+    }
+
+    document.getElementById('btn-choose-class').addEventListener('click', chooseHeroClass);
+    document.getElementById('btn-reset-class').addEventListener('click', resetStats);
+
+    // Tự động mở prompt sau khi trang hiển thị xong để đáp ứng luồng Quest 4
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(chooseHeroClass, 150);
+    });
+  </script>
+</body>
+</html>

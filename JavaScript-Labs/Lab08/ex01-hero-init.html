@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 - Ex01: Khởi tạo Anh Hùng JS | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 08 · Ex01</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 08</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-banner" aria-labelledby="quest-title">
+      <span class="lab-badge lab-badge--amber">Quest 1 · Bài 1 &amp; 2</span>
+      <h1 id="quest-title" class="section-title" style="color: #ffffff; margin-top: 0.25rem;">
+        Khởi tạo Siêu Anh Hùng JavaScript
+      </h1>
+      <p style="color: #cbd5e1; margin: 0.5rem 0 0;">
+        Khai báo biến thông tin cá nhân và khởi tạo trạng thái xuất phát của Anh Hùng.
+      </p>
+      <blockquote id="hero-declaration" class="hero-banner-quote"></blockquote>
+    </section>
+
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Trạng thái ban đầu</span>
+          <h2 class="section-title">Thông số khởi tạo của Anh Hùng</h2>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex02-hero-stats.html">Tiếp theo: Quest 2 &rarr;</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Họ và tên</span>
+          <span id="stat-name" class="stat-value" style="font-size: 1.05rem;"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">MSSV</span>
+          <span id="stat-mssv" class="stat-value" style="font-size: 1.05rem;"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Level</span>
+          <span id="stat-level" class="stat-value"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">XP</span>
+          <span id="stat-xp" class="stat-value"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Skill Points</span>
+          <span id="stat-sp" class="stat-value"></span>
+        </div>
+      </div>
+
+      <div class="console-box" aria-live="polite">
+        <span class="console-title">&gt;_ Console Output (đồng thời ghi vào DevTools Console)</span>
+        <div id="console-mirror"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Bài 1: Khai báo biến tên và MSSV
+    const tenSinhVien = 'Phạm Đức Tài';
+    const mssv = '33241026156';
+    const thongDiep = `Tôi tên là ${tenSinhVien} – MSSV: ${mssv} sẽ quyết tâm trở thành 1 anh hùng JS`;
+
+    // Bài 2: Khởi tạo level, xp, skillPoints
+    let level = 1;
+    let xp = 0;
+    let skillPoints = 5;
+
+    // Xuất ra HTML
+    document.getElementById('hero-declaration').textContent = thongDiep;
+    document.getElementById('stat-name').textContent = tenSinhVien;
+    document.getElementById('stat-mssv').textContent = mssv;
+    document.getElementById('stat-level').textContent = level;
+    document.getElementById('stat-xp').textContent = xp;
+    document.getElementById('stat-sp').textContent = skillPoints;
+
+    // Xuất ra Console và hiển thị bản sao trên giao diện
+    const logs = [
+      thongDiep,
+      `Khởi tạo Anh Hùng -> level = ${level}, xp = ${xp}, skillPoints = ${skillPoints}`
+    ];
+
+    const consoleMirror = document.getElementById('console-mirror');
+    logs.forEach((line) => {
+      console.log(line);
+      const p = document.createElement('p');
+      p.className = 'console-line';
+      p.textContent = line;
+      consoleMirror.appendChild(p);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 08 - Ex02: Nâng cấp chỉ số Anh Hùng | Phạm Đức Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span>Lab 08 · Ex02</span>
+      </a>
+      <div class="lab-nav-group">
+        <a class="btn btn-outline btn-sm" href="./index.html">&larr; Menu Lab 08</a>
+        <a class="btn btn-secondary btn-sm" href="../index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="lab-badge lab-badge--blue">Quest 2 · Bài 3</span>
+          <h1 class="section-title">Nâng cấp Anh Hùng &amp; Tính toán chỉ số</h1>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./ex03-hero-class.html">Tiếp theo: Quest 4 &rarr;</a>
+      </div>
+
+      <p class="intro-text">
+        Từ trạng thái ban đầu (<code>level = 1, xp = 0, skillPoints = 5</code>), khi thăng cấp sẽ tính lại:
+        <code>level += 1</code>, <code>xp = 150 * (level - 1) + 200</code>, <code>skillPoints += xp / 10</code>,
+        <code>strength = 60% skillPoints + 10% xp</code>, <code>agility = 20% skillPoints + 20% xp</code>,
+        <code>intel = 20% skillPoints + 1000% level</code>.
+      </p>
+
+      <div class="action-row">
+        <button id="btn-level-up" type="button" class="btn btn-primary">Nâng cấp thêm +1 Level</button>
+        <button id="btn-reset" type="button" class="btn btn-outline">Đặt lại về Level 2 (mặc định bài 3)</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Level</span>
+          <span id="val-level" class="stat-value"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">XP</span>
+          <span id="val-xp" class="stat-value"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Skill Points</span>
+          <span id="val-sp" class="stat-value"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Strength (Sức mạnh)</span>
+          <span id="val-str" class="stat-value" style="color: #dc2626;"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Agility (Nhanh nhẹn)</span>
+          <span id="val-agi" class="stat-value" style="color: #059669;"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Intel (Trí tuệ)</span>
+          <span id="val-int" class="stat-value" style="color: #2563eb;"></span>
+        </div>
+      </div>
+
+      <div class="console-box" aria-live="polite">
+        <span class="console-title">&gt;_ Chi tiết phép tính nâng cấp</span>
+        <div id="calc-log"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let level, xp, skillPoints, strength, agility, intel;
+
+    function resetToBase() {
+      level = 1;
+      xp = 0;
+      skillPoints = 5;
+      levelUpHero();
+    }
+
+    function levelUpHero() {
+      level = level + 1;
+      xp = 150 * (level - 1) + 200;
+      skillPoints = skillPoints + xp / 10;
+
+      strength = 0.6 * skillPoints + 0.1 * xp;
+      agility = 0.2 * skillPoints + 0.2 * xp;
+      intel = 0.2 * skillPoints + 10 * level; // 1000% level = 10 * level
+
+      renderStats();
+    }
+
+    function renderStats() {
+      document.getElementById('val-level').textContent = level;
+      document.getElementById('val-xp').textContent = xp;
+      document.getElementById('val-sp').textContent = skillPoints;
+      document.getElementById('val-str').textContent = strength;
+      document.getElementById('val-agi').textContent = agility;
+      document.getElementById('val-int').textContent = intel;
+
+      const lines = [
+        `Level hiện tại: ${level}`,
+        `xp = 150 * (${level} - 1) + 200 = ${xp}`,
+        `skillPoints = ${skillPoints}`,
+        `strength = 60% * ${skillPoints} + 10% * ${xp} = ${strength}`,
+        `agility  = 20% * ${skillPoints} + 20% * ${xp} = ${agility}`,
+        `intel    = 20% * ${skillPoints} + 1000% * ${level} = ${intel}`
+      ];
+
+      const logEl = document.getElementById('calc-log');
+      logEl.innerHTML = '';
+      lines.forEach((txt) => {
+        const p = document.createElement('p');
+        p.className = 'console-line';
+        p.textContent = txt;
+        logEl.appendChild(p);
+      });
+      console.log('--- Quest 2 Stats ---', { level, xp, skillPoints, strength, agility, intel });
+    }
+
+    document.getElementById('btn-level-up').addEventListener('click', levelUpHero);
+    document.getElementById('btn-reset').addEventListener('click', resetToBase);
+
+    resetToBase();
+  </script>
+</body>
+</html>
