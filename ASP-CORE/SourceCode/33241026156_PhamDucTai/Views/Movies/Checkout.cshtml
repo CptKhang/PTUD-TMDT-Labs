@@ -1,0 +1,95 @@
+@model _33241026156_PhamDucTai.Models.ShippingDetail
+
+@{
+    ViewData["Title"] = "Thanh toán";
+    var hoaDon = ViewBag.HoaDon as _33241026156_PhamDucTai.Models.HoaDon;
+    var items = hoaDon?.ChiTietHoaDons ?? new List<_33241026156_PhamDucTai.Models.ChiTietHoaDon>();
+}
+
+<div class="mb-4 pb-2 border-bottom">
+    <h2 class="fw-bold text-primary mb-1">Thanh toán đơn hàng</h2>
+    <p class="text-muted mb-0">Vui lòng nhập đầy đủ thông tin nhận hàng để hoàn tất đặt mua</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold py-3">
+                Thông tin giao hàng
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Checkout" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Nhập họ và tên người nhận" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label fw-semibold"></label>
+                        <input asp-for="Address" class="form-control" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP" />
+                        <span asp-validation-for="Address" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Email" class="form-control" placeholder="example@gmail.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Mobile" class="form-label fw-semibold"></label>
+                            <input asp-for="Mobile" class="form-control" placeholder="0901234567" />
+                            <span asp-validation-for="Mobile" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ReleaseDate" class="form-label fw-semibold"></label>
+                        <input asp-for="ReleaseDate" class="form-control" />
+                        <span asp-validation-for="ReleaseDate" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-action="AddToCart" class="btn btn-outline-secondary">Quay lại giỏ hàng</a>
+                        <button type="submit" class="btn btn-success btn-lg px-4 fw-semibold">
+                            Xác nhận đặt hàng
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold py-3 d-flex justify-content-between align-items-center">
+                <span>Tóm tắt đơn hàng</span>
+                <span class="badge bg-primary rounded-pill">@items.Sum(i => i.SoLuong) sản phẩm</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in items)
+                {
+                    var price = item.MovieObj?.Price ?? 0;
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                        <div>
+                            <div class="fw-semibold">@(item.MovieObj?.Title ?? $"Phim #{item.MaMovie}")</div>
+                            <small class="text-muted">SL: @item.SoLuong &times; @string.Format("{0:0,000}", price) VNĐ</small>
+                        </div>
+                        <span class="fw-semibold">@string.Format("{0:0,000}", price * item.SoLuong) VNĐ</span>
+                    </li>
+                }
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 bg-light">
+                    <span class="fw-bold">Tổng thanh toán</span>
+                    <span class="fs-5 fw-bold text-danger">@string.Format("{0:0,000}", hoaDon?.TongTien ?? 0) VNĐ</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

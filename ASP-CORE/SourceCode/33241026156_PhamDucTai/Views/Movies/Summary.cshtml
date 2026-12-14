@@ -1,0 +1,17 @@
+@model _33241026156_PhamDucTai.Models.HoaDon
+
+@{
+    var totalQuantity = Model?.ChiTietHoaDons?.Sum(c => c.SoLuong) ?? 0;
+    var totalAmount = Model?.TongTien ?? 0;
+}
+
+<div class="d-flex align-items-center ms-sm-2 my-2 my-sm-0">
+    <a asp-controller="Movies" asp-action="AddToCart" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2 rounded-pill px-3">
+        <span>&#128722; Giỏ hàng</span>
+        <span class="badge bg-danger rounded-pill">@totalQuantity</span>
+        @if (totalAmount > 0)
+        {
+            <span class="fw-semibold text-dark">@string.Format("{0:0,000}", totalAmount) đ</span>
+        }
+    </a>
+</div>

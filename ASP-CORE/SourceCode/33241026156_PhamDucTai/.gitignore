@@ -1,0 +1,22 @@
+# Sensitive configuration (do not commit credentials)
+appsettings.json
+!appsettings.example.json
+
+# Build & publish outputs
+bin/
+obj/
+publish/
+publish.zip
+DataProtectionKeys/
+
+# Local SQLite database files (if any)
+*.db
+*.db-shm
+*.db-wal
+
+# IDE & OS files
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
